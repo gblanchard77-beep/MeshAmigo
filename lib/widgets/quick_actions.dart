@@ -28,7 +28,7 @@ class QuickActions extends StatelessWidget {
     }
   }
 
-  Future<void> _setLocation(BuildContext context) async {
+  Future<void> setLocation(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
     final agreed = await showDialog<bool>(
@@ -118,7 +118,7 @@ class QuickActions extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               TextButton.icon(
-                onPressed: () => _setLocation(context),
+                onPressed: () => setLocation(context),
                 icon: const Icon(Icons.my_location),
                 label: Text(l10n.quick_setLocation),
               ),

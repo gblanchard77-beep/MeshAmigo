@@ -3,12 +3,16 @@ import 'package:flutter/material.dart';
 import '../chats/chats_screen.dart';
 import '../screens/contacts_screen.dart';
 import '../screens/map_screen.dart';
+import '../screens/menu_screen.dart';
 import 'route_transitions.dart';
 
 /// Positions of the main screens in the bottom bar.
 const int mainTabChats = 0;
 const int mainTabContacts = 1;
 const int mainTabMap = 2;
+
+/// Android only.
+const int mainTabMenu = 3;
 
 /// Shows the main screen at [index] as the only route: the Map can also be a
 /// page on top of another main screen. Tapping the tab already shown ([from])
@@ -20,7 +24,8 @@ void switchMainTab(BuildContext context, int index, {required int from}) {
     buildQuickSwitchRoute<void>(switch (index) {
       mainTabChats => const ChatsScreen(),
       mainTabContacts => const ContactsScreen(hideBackButton: true),
-      _ => const MapScreen(hideBackButton: true),
+      mainTabMap => const MapScreen(hideBackButton: true),
+      _ => const MenuScreen(),
     }),
     (_) => false,
   );

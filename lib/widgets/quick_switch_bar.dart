@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../theme/mesh_theme.dart';
 import '../theme/theme_icons.dart';
+import '../utils/platform_info.dart';
 
 class QuickSwitchBar extends StatelessWidget {
   final int selectedIndex;
@@ -122,6 +123,11 @@ class QuickSwitchBar extends StatelessWidget {
                     ),
                     label: context.l10n.nav_map,
                   ),
+                  if (PlatformInfo.isAndroid)
+                    NavigationDestination(
+                      icon: const Icon(Icons.apps),
+                      label: context.l10n.nav_menu,
+                    ),
                 ],
               ),
             ),

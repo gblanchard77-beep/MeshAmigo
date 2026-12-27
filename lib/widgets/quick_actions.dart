@@ -5,6 +5,7 @@ import '../helpers/phone_location.dart';
 import '../l10n/l10n.dart';
 import '../screens/channel_chat_screen.dart';
 import '../utils/app_logger.dart';
+import '../utils/main_navigation.dart';
 import 'quick_switch_bar.dart';
 
 /// The big buttons at the top of Chats.

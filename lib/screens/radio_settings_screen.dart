@@ -635,18 +635,25 @@ class _RadioSettingsScreenState extends State<RadioSettingsScreen> {
         SectionHeader(l10n.settings_radioParameters),
         MeshCard(child: _buildPresetField(context)),
         if (PlatformInfo.isAndroid) _offGridText(context, l10n.quick_radioHint),
-        MeshCard(
-          padding: EdgeInsets.zero,
-          child: ExpansionTile(
-            title: Text(l10n.quick_advanced),
-            initiallyExpanded: !PlatformInfo.isAndroid,
-            maintainState: true,
-            shape: const Border(),
-            childrenPadding: const EdgeInsets.all(16),
-            expandedCrossAxisAlignment: CrossAxisAlignment.start,
-            children: _buildParameterFields(context),
+        if (PlatformInfo.isAndroid)
+          MeshCard(
+            padding: EdgeInsets.zero,
+            child: ExpansionTile(
+              title: Text(l10n.quick_advanced),
+              maintainState: true,
+              shape: const Border(),
+              childrenPadding: const EdgeInsets.all(16),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: _buildParameterFields(context),
+            ),
+          )
+        else
+          MeshCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: _buildParameterFields(context),
+            ),
           ),
-        ),
         if (widget.connector.clientRepeat != null) ...[
           SectionHeader(l10n.settings_clientRepeat),
           MeshCard(

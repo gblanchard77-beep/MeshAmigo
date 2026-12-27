@@ -6367,5 +6367,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "quick_findRadio": "Find my other radio",
+  "quick_findRadioSent": "Sent. Now press the same button on your other radio.",
+  "quick_group": "Group",
+  "quick_private": "Private",
+  "quick_setLocation": "Set my location",
+  "quick_locationConfirm": "Put this phone's location on your radio? Other people may be able to see it.",
+  "quick_locationSet": "Location saved",
+  "quick_locationFailed": "Couldn't get your location. Turn on location on your phone.",
+  "quick_advanced": "Advanced",
+  "quick_radioHint": "In Mexico or the USA, pick USA/Canada. Use the same setting on all your radios."
 }

@@ -4872,5 +4872,15 @@
   "radioStats_airtimeChart": "Segundos en el aire por minuto, {span}",
   "radioStats_airtimeTotals": "Transmisión {tx} s, recepción {rx} s",
   "packetsHeard_noiseFloor": "nivel de ruido {dbm}dBm",
-  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paquete} other{{packets} paquetes}}"
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 paquete} other{{packets} paquetes}}",
+  "quick_findRadio": "Buscar mi otro radio",
+  "quick_findRadioSent": "Enviado. Ahora presiona el mismo botón en tu otro radio.",
+  "quick_group": "Grupo",
+  "quick_private": "Privado",
+  "quick_setLocation": "Poner mi ubicación",
+  "quick_locationConfirm": "¿Poner la ubicación de este teléfono en tu radio? Otras personas podrían verla.",
+  "quick_locationSet": "Ubicación guardada",
+  "quick_locationFailed": "No se pudo obtener tu ubicación. Activa la ubicación del teléfono.",
+  "quick_advanced": "Avanzado",
+  "quick_radioHint": "En México o EE. UU., elige USA/Canada. Usa el mismo ajuste en todos tus radios."
 }

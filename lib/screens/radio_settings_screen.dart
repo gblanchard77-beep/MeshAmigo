@@ -12,6 +12,7 @@ import '../theme/mesh_theme.dart';
 import '../theme/theme_icons.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/unsaved_changes_guard.dart';
+import '../utils/platform_info.dart';
 
 /// Convert device coding-rate value (1-4 on some firmware, 5-8 on others)
 /// to the UI enum range (always 5-8).
@@ -633,9 +634,16 @@ class _RadioSettingsScreenState extends State<RadioSettingsScreen> {
       children: [
         SectionHeader(l10n.settings_radioParameters),
         MeshCard(child: _buildPresetField(context)),
+        if (PlatformInfo.isAndroid) _offGridText(context, l10n.quick_radioHint),
         MeshCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          padding: EdgeInsets.zero,
+          child: ExpansionTile(
+            title: Text(l10n.quick_advanced),
+            initiallyExpanded: !PlatformInfo.isAndroid,
+            maintainState: true,
+            shape: const Border(),
+            childrenPadding: const EdgeInsets.all(16),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
             children: _buildParameterFields(context),
           ),
         ),

@@ -104,8 +104,10 @@ class TranslationSettingsSection extends StatelessWidget {
                         _showTranslationLanguageDialog(context, settingsService)
                   : null,
             ),
-            const Divider(height: 1, indent: 16),
-            const _TranslationModels(),
+            if (context.read<TranslationService>().quickTranslator == null) ...[
+              const Divider(height: 1, indent: 16),
+              const _TranslationModels(),
+            ],
           ],
         ),
       ],

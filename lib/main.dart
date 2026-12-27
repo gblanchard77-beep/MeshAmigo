@@ -52,6 +52,7 @@ import 'theme/mesh_theme.dart';
 import 'utils/app_logger.dart';
 import 'widgets/android_ime_inset_guard.dart';
 import 'widgets/image_send_codec_binding.dart';
+import 'services/quick_translator.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -91,7 +92,13 @@ void main() async {
     appSettingsService: appSettingsService,
   );
   final chatTextScaleService = ChatTextScaleService();
-  final translationService = TranslationService(appSettingsService);
+  final quickTranslator = PlatformInfo.isAndroid
+      ? MlKitQuickTranslator()
+      : null;
+  final translationService = TranslationService(
+    appSettingsService,
+    quickTranslator: quickTranslator,
+  );
   final uiViewStateService = UiViewStateService();
   final timeoutPredictionService = TimeoutPredictionService(storage);
   final messageFilterService = MessageFilterService();
@@ -101,6 +108,24 @@ void main() async {
   // `appSettingsService.settings`, so this cannot stay where it used to be
   // (after the constructions) without those two starting out wrong.
   await appSettingsService.loadSettings();
+  if (quickTranslator != null) {
+    // First run: incoming translation on, outgoing left to the chat button.
+    if (PrefsManager.instance.getBool('meshamigo_setup') != true) {
+      final phone = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+      await appSettingsService.setTranslationEnabled(true);
+      await appSettingsService.setTranslationTargetLanguageCode(
+        phone == 'es' ? 'en' : 'es',
+      );
+      await PrefsManager.instance.setBool('meshamigo_setup', true);
+    }
+    unawaited(
+      quickTranslator
+          .prepare(const ['en', 'es'])
+          .catchError(
+            (Object e) => appLogger.warn('Language download failed: $e'),
+          ),
+    );
+  }
   // Re-check the automatic holiday theme when the date changes.
   appSettingsService.startDateWatch();
   // Undo a review-mode session the app was killed in before it could exit.

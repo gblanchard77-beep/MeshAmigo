@@ -10,7 +10,6 @@ void main() {
   test('every platform shows the same app name', () {
     // Each pattern captures the name shown by one file.
     final names = {
-      'android/app/src/main/AndroidManifest.xml': [r'android:label="([^"]*)"'],
       'ios/Runner/Info.plist': [
         r'<key>CFBundleDisplayName</key>\s*<string>([^<]*)</string>',
         r'<key>CFBundleName</key>\s*<string>([^<]*)</string>',

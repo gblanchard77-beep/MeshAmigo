@@ -54,6 +54,8 @@ import '../helpers/snack_bar_builder.dart';
 import '../helpers/utf8_length_limiter.dart';
 import 'line_of_sight_map_screen.dart';
 import '../theme/theme_icons.dart';
+import '../helpers/phone_location.dart';
+import '../utils/platform_info.dart';
 
 const String _lastCameraKey = 'map_last_camera';
 
@@ -154,12 +156,32 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   Timer? _cameraSaveTimer;
   List<String>? _pendingCamera;
 
+  LatLng? _phonePosition;
+
+  /// Starts the map where the phone is when the radio has no location.
+  Future<void> _centerOnPhone() async {
+    final connector = context.read<MeshCoreConnector>();
+    final lat = connector.selfLatitude;
+    final lon = connector.selfLongitude;
+    if (lat != null && lon != null && isPlausibleLocation(lat, lon)) return;
+    final position = await phoneLocation();
+    if (position == null || !mounted) return;
+    setState(() => _phonePosition = position);
+    try {
+      _mapController.move(position, 12.0);
+    } catch (_) {
+      // Map not ready yet; the fallback camera uses the position.
+    }
+  }
+
   ({LatLng center, double zoom}) _fallbackCamera(MeshCoreConnector connector) {
     final lat = connector.selfLatitude;
     final lon = connector.selfLongitude;
     if (lat != null && lon != null && isPlausibleLocation(lat, lon)) {
       return (center: LatLng(lat, lon), zoom: 12.0);
     }
+    final phone = _phonePosition;
+    if (phone != null) return (center: phone, zoom: 12.0);
     return savedMapCamera() ?? (center: const LatLng(20, 0), zoom: _mapMinZoom);
   }
 
@@ -377,6 +399,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         context.read<MeshCoreConnector>().getChannels();
         if (widget.highlightPosition != null) {
           _mapController.move(widget.highlightPosition!, widget.highlightZoom);
+        } else if (PlatformInfo.isAndroid) {
+          unawaited(_centerOnPhone());
         }
       }
     });

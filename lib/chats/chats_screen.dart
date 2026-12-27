@@ -42,6 +42,8 @@ import 'conversation.dart';
 import 'conversation_preview.dart';
 import 'conversation_tile.dart';
 import 'message_contact_sheet.dart';
+import '../widgets/quick_actions.dart';
+import '../utils/platform_info.dart';
 
 enum _ChatFilter { all, unread, people, channels }
 
@@ -183,6 +185,8 @@ class _ChatsScreenState extends State<ChatsScreen>
           children: [
             const ReviewModeBanner(),
             const NotificationHintCard(),
+            if (PlatformInfo.isAndroid && !readOnly && !searching)
+              QuickActions(connector: connector),
             _buildSearchField(),
             Expanded(
               child: searching

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -12,6 +13,7 @@ import '../helpers/gif_helper.dart';
 import '../utils/app_logger.dart';
 import 'app_settings_service.dart';
 import 'mcoimg/mcoimg_transport.dart';
+import 'quick_translator.dart';
 import 'translation_file_store.dart';
 
 class TranslationResult {
@@ -42,8 +44,12 @@ class TranslationService extends ChangeNotifier {
   final TranslationFileStore _fileStore;
   final http.Client Function() _newClient;
 
+  /// When set, used instead of the downloadable AI models.
+  final QuickTranslator? quickTranslator;
+
   TranslationService(
     this._appSettingsService, {
+    this.quickTranslator,
     TranslationFileStore? fileStore,
     http.Client Function()? clientFactory,
   }) : _fileStore = fileStore ?? TranslationFileStore(),
@@ -113,17 +119,29 @@ class TranslationService extends ChangeNotifier {
   AppSettings get _settings => _appSettingsService.settings;
 
   String? resolvedTargetLanguageCode(String? fallbackLanguageCode) {
+    if (quickTranslator != null) {
+      // Outgoing: default to the other language of the English/Spanish pair.
+      return _settings.translationTargetLanguageCode ??
+          (_myLanguage(fallbackLanguageCode) == 'es' ? 'en' : 'es');
+    }
     return _settings.translationTargetLanguageCode ??
         _settings.languageOverride ??
         fallbackLanguageCode;
   }
 
   String? resolvedIncomingLanguageCode(String? fallbackLanguageCode) {
+    // Incoming messages are read in the user's own language.
+    if (quickTranslator != null) return _myLanguage(fallbackLanguageCode);
     return _settings.translationTargetLanguageCode ??
         _settings.languageOverride ??
         fallbackLanguageCode ??
         'en';
   }
+
+  String _myLanguage(String? fallbackLanguageCode) =>
+      _settings.languageOverride ??
+      fallbackLanguageCode ??
+      PlatformDispatcher.instance.locale.languageCode;
 
   bool shouldAutoTranslateIncoming({
     required String text,
@@ -563,6 +581,24 @@ class TranslationService extends ChangeNotifier {
     required String targetLanguageCode,
     String? sourceLanguageCode,
   }) async {
+    final quick = quickTranslator;
+    if (quick != null) {
+      // Language detection is unreliable on short messages, so English and
+      // Spanish are always treated as each other's source.
+      final from = switch (targetLanguageCode) {
+        'en' => 'es',
+        'es' => 'en',
+        _ => sourceLanguageCode ?? 'en',
+      };
+      try {
+        return await quick.translate(text, from, targetLanguageCode);
+      } catch (error) {
+        _lastError = error.toString();
+        appLogger.warn('Translation request failed: $error');
+        _notify();
+        return null;
+      }
+    }
     if (!_hasUsableModel) {
       return null;
     }

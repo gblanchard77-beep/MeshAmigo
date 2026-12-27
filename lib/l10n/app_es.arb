@@ -4882,5 +4882,9 @@
   "quick_locationSet": "Ubicación guardada",
   "quick_locationFailed": "No se pudo obtener tu ubicación. Activa la ubicación del teléfono.",
   "quick_advanced": "Avanzado",
-  "quick_radioHint": "En México o EE. UU., elige USA/Canada. Usa el mismo ajuste en todos tus radios."
+  "quick_radioHint": "En México o EE. UU., elige USA/Canada. Usa el mismo ajuste en todos tus radios.",
+  "quick_checkUpdate": "Buscar actualización",
+  "quick_update": "Actualizar MeshAmigo",
+  "quick_upToDate": "Tienes la versión más nueva",
+  "quick_updateFailed": "No se pudo actualizar. Revisa tu internet e inténtalo de nuevo."
 }

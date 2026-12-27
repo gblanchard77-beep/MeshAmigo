@@ -21,15 +21,31 @@ jobs:
         with:
           flutter-version-file: pubspec.yaml
           cache: true
-      # Keeps the same signing key between builds so updates install on top.
-      - uses: actions/cache@v4
+      # One signing key for every build, so updates install on top. It lives
+      # only in this repository's Actions cache; keepalive.yml stops it expiring.
+      - id: key
+        uses: actions/cache/restore@v4
         with:
-          path: ~/.android/debug.keystore
-          key: meshamigo-signing-v1
+          path: ~/meshamigo-signing
+          key: meshamigo-signing-v2
+      - if: steps.key.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/meshamigo-signing
+          keytool -genkeypair -keystore ~/meshamigo-signing/key.jks -storetype PKCS12 \
+            -storepass meshamigo -keypass meshamigo -alias meshamigo \
+            -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=MeshAmigo"
+      - if: steps.key.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/meshamigo-signing
+          key: meshamigo-signing-v2
+      - run: |
+          printf 'storeFile=%s\nstorePassword=meshamigo\nkeyAlias=meshamigo\nkeyPassword=meshamigo\n' \
+            "$HOME/meshamigo-signing/key.jks" > android/key.properties
       - run: flutter pub get
       - run: dart format .
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
-      - run: flutter build apk --release --no-pub
+      - run: flutter build apk --release --no-pub --build-number=$((1000 + GITHUB_RUN_NUMBER))
       - uses: actions/upload-artifact@v4
         with:
           name: MeshAmigo

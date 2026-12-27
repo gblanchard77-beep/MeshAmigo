@@ -6377,5 +6377,9 @@
   "quick_locationSet": "Location saved",
   "quick_locationFailed": "Couldn't get your location. Turn on location on your phone.",
   "quick_advanced": "Advanced",
-  "quick_radioHint": "In Mexico or the USA, pick USA/Canada. Use the same setting on all your radios."
+  "quick_radioHint": "In Mexico or the USA, pick USA/Canada. Use the same setting on all your radios.",
+  "quick_checkUpdate": "Check for update",
+  "quick_update": "Update MeshAmigo",
+  "quick_upToDate": "You have the newest version",
+  "quick_updateFailed": "Couldn't update. Check your internet and try again."
 }

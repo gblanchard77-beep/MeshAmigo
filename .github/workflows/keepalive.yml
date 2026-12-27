@@ -1,0 +1,17 @@
+name: Keep signing key
+
+# GitHub drops cache entries unused for 7 days; reading it twice a week keeps it.
+on:
+  schedule:
+    - cron: "17 9 * * 1,4"
+  workflow_dispatch:
+
+jobs:
+  touch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/meshamigo-signing
+          key: meshamigo-signing-v2
+          fail-on-cache-miss: true

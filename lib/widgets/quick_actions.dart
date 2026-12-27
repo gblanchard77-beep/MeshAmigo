@@ -7,6 +7,7 @@ import '../screens/channel_chat_screen.dart';
 import '../utils/app_logger.dart';
 import '../utils/main_navigation.dart';
 import 'quick_switch_bar.dart';
+import 'update_button.dart';
 
 /// The big buttons at the top of Chats.
 class QuickActions extends StatelessWidget {
@@ -112,10 +113,17 @@ class QuickActions extends StatelessWidget {
               ),
             ],
           ),
-          TextButton.icon(
-            onPressed: () => _setLocation(context),
-            icon: const Icon(Icons.my_location),
-            label: Text(l10n.quick_setLocation),
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              TextButton.icon(
+                onPressed: () => _setLocation(context),
+                icon: const Icon(Icons.my_location),
+                label: Text(l10n.quick_setLocation),
+              ),
+              const UpdateButton(),
+            ],
           ),
         ],
       ),
